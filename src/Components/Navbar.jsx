@@ -1,25 +1,51 @@
 
 import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    if (search.trim()) {
+      navigate(`/products?search=${encodeURIComponent(search.trim())}`);
+      setSearch("");
+      closeMenu();
+    }
+  };
+
   return (
-    <nav className="navbar">
-      <div className="nav-container">
+    <header className="es-navbar">
+      <div className="es-nav-container">
 
-        {/* Logo */}
-        <a href="/" className="nav-logo" onClick={closeMenu}>
-          Electro<span>Store</span>
-          <span className="logo-dot">.</span>
-        </a>
+        {/* Brand logo */}
+        <Link to="/" className="es-logo" onClick={closeMenu}>
+          <span className="es-logo-icon">E</span>
+          <span>Electro<span className="es-logo-yellow">Store</span></span>
+          <span className="es-logo-dot">.</span>
+        </Link>
 
-        {/* Hamburger button */}
+        {/* Search bar */}
+        <form className="es-search" onSubmit={handleSearch}>
+          <input
+            type="search"
+            placeholder="Search laptops, mobiles, gadgets..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search products"
+          />
+          <button type="submit" aria-label="Search">⌕</button>
+        </form>
+
+        {/* Mobile menu button */}
         <button
-          className="menu-toggle"
+          className="es-menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
@@ -27,25 +53,40 @@ function Navbar() {
           {menuOpen ? "✕" : "☰"}
         </button>
 
-        {/* Navigation links */}
-        <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li><a href="/" onClick={closeMenu}>Home</a></li>
-          <li><a href="/about" onClick={closeMenu}>About Us</a></li>
-          <li><a href="/products" onClick={closeMenu}>Products</a></li>
-          <li><a href="/contact" onClick={closeMenu}>Contact</a></li>
-          <li><a href="/faq" onClick={closeMenu}>FAQ</a></li>
-        </ul>
+        {/* Navigation */}
+        <nav className={`es-nav-links ${menuOpen ? "es-active" : ""}`}>
+          <Link to="/" onClick={closeMenu}>Home</Link>
+          <Link to="/products" onClick={closeMenu}>Products</Link>
+          <Link to="/about" onClick={closeMenu}>About</Link>
+          <Link to="/contact" onClick={closeMenu}>Contact</Link>
+          <Link to="/faq" onClick={closeMenu}>FAQ</Link>
+        </nav>
 
-        {/* Right-side buttons */}
-        <div className="nav-actions">
-          <a href="/login" className="login-btn">Login</a>
-          <a href="/cart" className="cart-btn">
-            🛒 Cart
-          </a>
+        {/* Right-side actions */}
+        <div className={`es-nav-actions ${menuOpen ? "es-actions-active" : ""}`}>
+          <Link to="/wishlist" className="es-icon-link" onClick={closeMenu}>
+            <span>♡</span>
+            <small>Wishlist</small>
+          </Link>
+
+          <Link to="/cart" className="es-icon-link" onClick={closeMenu}>
+            <span>🛒</span>
+            <small>Cart</small>
+          </Link>
+
+          <Link to="/login" className="es-login-btn" onClick={closeMenu}>
+            Login <span>→</span>
+          </Link>
         </div>
 
       </div>
-    </nav>
+
+      {/* Bottom announcement strip */}
+      <div className="es-nav-promo">
+        <span>✦</span> Discover the latest tech. Upgrade your everyday.
+        <span>✦</span>
+      </div>
+    </header>
   );
 }
 
