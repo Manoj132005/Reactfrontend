@@ -6,7 +6,7 @@ import laptop from '../Assets/Images/laptop.jpg';
 import mobile from '../Assets/Images/mobile.jpg';
 import headphones from '../Assets/Images/headphones.jpg';
 import smartwatch from '../Assets/Images/smartwatch.jpg';
-import keyboard from '../Assets/Images/keyboard.jpg';
+
 
 const categories = [
   { icon: "💻", name: "Laptops", count: "Explore laptops" },
