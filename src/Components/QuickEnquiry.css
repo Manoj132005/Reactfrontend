@@ -1,0 +1,94 @@
+
+.quick-enquiry-btn {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 999;
+  background: #ffd600;
+  color: #111;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.quick-enquiry-btn:hover {
+  background: #111;
+  color: #ffd600;
+  transform: scale(1.05);
+}
+
+.enquiry-popup {
+  position: fixed;
+  right: 25px;
+  bottom: 90px;
+  z-index: 1000;
+  width: 320px;
+  max-width: calc(100vw - 30px);
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+  color: #111;
+}
+
+.enquiry-popup h2 {
+  color: #111;
+  margin-top: 0;
+}
+
+.enquiry-popup p {
+  color: #666;
+}
+
+.enquiry-popup form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.enquiry-popup input,
+.enquiry-popup select,
+.enquiry-popup textarea {
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.enquiry-popup textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.enquiry-popup form button {
+  background: #ffd600;
+  color: #111;
+  border: none;
+  padding: 12px;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.enquiry-popup form button:hover {
+  background: #111;
+  color: #ffd600;
+}
+
+@media (max-width: 480px) {
+  .quick-enquiry-btn {
+    right: 15px;
+    bottom: 15px;
+  }
+
+  .enquiry-popup {
+    right: 15px;
+    bottom: 75px;
+  }
+}
