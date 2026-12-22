@@ -3,11 +3,12 @@ import React from "react";
 import Navbar from "./Navbar";
 import "./Home.css";
 
-import laptop from "../Assets/Images/laptop.jpg";
-import mobile from "../Assets/Images/mobile.jpg";
-import headphones from "../Assets/Images/headphones.jpg";
-import smartwatch from "../Assets/Images/smartwatch.jpg";
-import keyboard from "../Assets/Images/keyboard.jpg";
+import laptop from "../Assets/Images/Laptop.jpg";
+import mobile from "../Assets/Images/Phone.jpg";
+import headphones from "../Assets/Images/Headphones.jpg";
+import smartwatch from "../Assets/Images/Smartwatches.jpg";
+import keyboard from "../Assets/Images/Keyboards.jpg";
+
 
 const categories = [
   { icon: "💻", name: "Laptops", description: "Power your productivity" },
