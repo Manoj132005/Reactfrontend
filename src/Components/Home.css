@@ -808,3 +808,28 @@
   display: grid !important;
   grid-template-columns: repeat(4, 1fr) !important;
 }
+/* UPDATED HERO IMAGE */
+
+.premium-hero-image {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.premium-hero-image img {
+  width: 100%;
+  max-width: 750px;
+  height: 450px;
+  object-fit: contain;
+  border-radius: 18px;
+  filter: drop-shadow(0 15px 35px rgba(255, 214, 0, 0.12));
+}
+
+@media (max-width: 768px) {
+  .premium-hero-image img {
+    height: auto;
+    max-width: 100%;
+  }
+}

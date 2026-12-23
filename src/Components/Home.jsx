@@ -2,6 +2,7 @@
 import React from "react";
 import Navbar from "./Navbar";
 import "./Home.css";
+import hero from "../Assets/Images/Hero.jpg";
 
 import laptop from "../Assets/Images/Laptop.jpg";
 import mobile from "../Assets/Images/Phone.jpg";
@@ -117,7 +118,7 @@ function Home() {
 
           <div className="premium-hero-image">
             <div className="hero-image-glow"></div>
-            <img src={laptop} alt="Premium laptop" />
+            <img src={hero} alt="ElectroStore Premium Electronics" />
 
             <div className="hero-floating-card">
               <span>✦ FEATURED COLLECTION</span>

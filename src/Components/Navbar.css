@@ -1,88 +1,103 @@
 
-/* =================================
+/* =========================================
    ELECTROSTORE PREMIUM NAVBAR
-================================= */
+========================================= */
 
 .es-navbar {
+  --es-yellow: #ffd600;
+  --es-black: #090909;
+  --es-white: #ffffff;
+
   width: 100%;
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #090909;
+  background: var(--es-black);
   border-bottom: 1px solid rgba(255, 214, 0, 0.18);
-  box-sizing: border-box;
-  font-family: inherit;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
 }
 
+.es-navbar * {
+  box-sizing: border-box;
+}
+
+.es-navbar a {
+  text-decoration: none;
+}
+
+/* =========================================
+   NAVBAR CONTAINER
+========================================= */
+
 .es-nav-container {
-  max-width: 1450px;
-  min-height: 82px;
-  margin: auto;
-  padding: 0 5%;
+  max-width: 1600px;
+  min-height: 88px;
+  margin: 0 auto;
+  padding: 0 4%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 25px;
 }
 
-/* LOGO */
+/* =========================================
+   LOGO IMAGE
+========================================= */
 
 .es-logo {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #ffffff;
+  justify-content: flex-start;
+  flex-shrink: 0;
   text-decoration: none;
-  font-size: 25px;
-  font-weight: 850;
-  letter-spacing: -1px;
-  white-space: nowrap;
 }
 
-.es-logo-icon {
-  width: 37px;
-  height: 37px;
-  display: grid;
-  place-items: center;
-  background: #ffd600;
-  color: #090909;
-  border-radius: 10px;
-  font-size: 23px;
-  font-weight: 900;
-  box-shadow: 0 0 20px rgba(255, 214, 0, 0.2);
+.es-logo-image {
+  display: block;
+  width: 195px;
+  height: 72px;
+  object-fit: contain;
+  object-position: left center;
+  transition: transform 0.3s ease;
 }
 
-.es-logo-yellow,
-.es-logo-dot {
-  color: #ffd600;
+.es-logo:hover .es-logo-image {
+  transform: scale(1.04);
 }
 
-/* SEARCH */
+/* =========================================
+   SEARCH BAR
+========================================= */
 
 .es-search {
   display: flex;
   align-items: center;
-  width: 310px;
-  height: 43px;
+  flex: 1;
+  max-width: 310px;
+  min-width: 130px;
+  height: 44px;
   background: #171717;
   border: 1px solid #303030;
-  border-radius: 8px;
+  border-radius: 9px;
   overflow: hidden;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .es-search:focus-within {
-  border-color: #ffd600;
+  border-color: var(--es-yellow);
+  box-shadow: 0 0 12px rgba(255, 214, 0, 0.12);
 }
 
 .es-search input {
   width: 100%;
+  min-width: 0;
   height: 100%;
   padding: 0 14px;
   background: transparent;
   border: none;
   outline: none;
-  color: #ffffff;
+  color: var(--es-white);
   font-size: 13px;
 }
 
@@ -93,32 +108,37 @@
 .es-search button {
   width: 48px;
   height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: none;
-  background: #ffd600;
-  color: #090909;
-  font-size: 27px;
+  background: var(--es-yellow);
+  color: var(--es-black);
   cursor: pointer;
   transition: background 0.3s ease;
 }
 
 .es-search button:hover {
-  background: #ffffff;
+  background: var(--es-white);
 }
 
-/* NAVIGATION LINKS */
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
 
 .es-nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 25px;
 }
 
 .es-nav-links a {
   position: relative;
   color: #d0d0d0;
-  text-decoration: none;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.3s ease;
 }
 
@@ -126,145 +146,247 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -8px;
+  bottom: -9px;
   width: 0;
   height: 2px;
-  background: #ffd600;
+  border-radius: 2px;
+  background: var(--es-yellow);
   transition: width 0.3s ease;
 }
 
-.es-nav-links a:hover {
-  color: #ffd600;
+.es-nav-links a:hover,
+.es-nav-links a.active {
+  color: var(--es-yellow);
 }
 
-.es-nav-links a:hover::after {
+.es-nav-links a:hover::after,
+.es-nav-links a.active::after {
   width: 100%;
 }
 
-/* ACTION BUTTONS */
+/* =========================================
+   WISHLIST AND CART
+========================================= */
 
 .es-nav-actions {
   display: flex;
   align-items: center;
-  gap: 19px;
+  gap: 21px;
+  flex-shrink: 0;
 }
 
 .es-icon-link {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  color: #ffffff;
-  text-decoration: none;
+  justify-content: center;
+  gap: 5px;
+  color: var(--es-white);
   transition: color 0.3s ease;
 }
 
-.es-icon-link span {
-  font-size: 21px;
-  line-height: 1;
+.es-icon-link svg {
+  transition: transform 0.3s ease;
 }
 
 .es-icon-link small {
   color: #aaaaaa;
   font-size: 10px;
+  font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .es-icon-link:hover,
 .es-icon-link:hover small {
-  color: #ffd600;
+  color: var(--es-yellow);
 }
 
+.es-icon-link:hover svg {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   LOGIN BUTTON
+========================================= */
+
 .es-login-btn {
-  padding: 11px 17px;
-  border-radius: 7px;
-  background: #ffd600;
-  color: #090909;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 17px;
+  border-radius: 8px;
+  background: var(--es-yellow);
+  color: var(--es-black);
   font-size: 13px;
   font-weight: 800;
-  text-decoration: none;
   white-space: nowrap;
   transition: all 0.3s ease;
 }
 
-.es-login-btn span {
-  margin-left: 5px;
-}
-
 .es-login-btn:hover {
-  background: #ffffff;
+  background: var(--es-white);
   transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 214, 0, 0.2);
 }
 
-/* ANNOUNCEMENT STRIP */
+/* =========================================
+   ANNOUNCEMENT STRIP
+========================================= */
 
 .es-nav-promo {
-  min-height: 27px;
+  min-height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  background: #ffd600;
+  gap: 13px;
+  padding: 5px 12px;
+  background: var(--es-yellow);
   color: #111111;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
   text-align: center;
 }
 
-/* MOBILE MENU BUTTON */
+.es-nav-promo span {
+  animation: esStarPulse 2s infinite;
+}
+
+@keyframes esStarPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
 
 .es-menu-toggle {
   display: none;
-  background: transparent;
-  border: none;
-  color: #ffd600;
-  font-size: 27px;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  color: var(--es-yellow);
   cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* TABLET */
+.es-menu-toggle:hover {
+  border-color: var(--es-yellow);
+}
 
-@media (max-width: 1100px) {
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.es-navbar a:focus-visible,
+.es-navbar button:focus-visible {
+  outline: 2px solid var(--es-yellow);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   SMALL DESKTOP
+========================================= */
+
+@media (max-width: 1250px) {
+
   .es-nav-container {
-    gap: 16px;
+    gap: 18px;
     padding: 0 3%;
   }
 
+  .es-logo-image {
+    width: 175px;
+    height: 65px;
+  }
+
   .es-search {
-    width: 230px;
+    max-width: 250px;
   }
 
   .es-nav-links {
+    gap: 18px;
+  }
+
+  .es-nav-actions {
     gap: 15px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .es-nav-container {
+    gap: 13px;
+  }
+
+  .es-logo-image {
+    width: 155px;
+    height: 60px;
+  }
+
+  .es-search {
+    max-width: 200px;
+  }
+
+  .es-nav-links {
+    gap: 12px;
+  }
+
+  .es-nav-links a {
+    font-size: 12px;
   }
 
   .es-nav-actions {
     gap: 12px;
   }
+
+  .es-login-btn {
+    padding: 10px 13px;
+  }
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE RESPONSIVE NAVIGATION
+========================================= */
 
-@media (max-width: 850px) {
+@media (max-width: 950px) {
+
   .es-nav-container {
-    min-height: 72px;
+    min-height: 75px;
     flex-wrap: wrap;
-    padding: 12px 5%;
-    gap: 15px;
+    padding: 10px 5% 15px;
+    gap: 12px;
   }
 
-  .es-logo {
-    font-size: 23px;
+  .es-logo-image {
+    width: 175px;
+    height: 60px;
   }
 
   .es-menu-toggle {
-    display: block;
+    display: flex;
     margin-left: auto;
   }
 
   .es-search {
     order: 3;
     width: 100%;
+    max-width: 100%;
     flex: 1 0 100%;
   }
 
@@ -281,12 +403,22 @@
 
   .es-nav-links.es-active {
     display: flex;
-    animation: esMenuSlide 0.25s ease;
+    animation: esMenuSlide 0.3s ease;
   }
 
   .es-nav-links a {
     width: 100%;
-    padding: 13px 0;
+    padding: 14px 12px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .es-nav-links a.active {
+    background: rgba(255, 214, 0, 0.08);
+  }
+
+  .es-nav-links a:hover {
+    background: #171717;
   }
 
   .es-nav-links a::after {
@@ -297,41 +429,59 @@
     display: none;
     order: 5;
     flex: 1 0 100%;
-    justify-content: flex-start;
-    padding: 12px 0 5px;
+    justify-content: space-around;
+    padding: 15px 0 5px;
     border-top: 1px solid #292929;
   }
 
   .es-nav-actions.es-actions-active {
     display: flex;
+    animation: esMenuSlide 0.3s ease;
   }
 
   .es-nav-promo {
     font-size: 10px;
-    padding: 0 8px;
+    letter-spacing: 0.2px;
   }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 400px) {
-  .es-logo {
-    font-size: 20px;
+
+  .es-logo-image {
+    width: 150px;
+    height: 52px;
   }
 
-  .es-logo-icon {
-    width: 32px;
-    height: 32px;
+  .es-nav-container {
+    padding: 8px 4% 12px;
   }
 
   .es-nav-promo {
     font-size: 9px;
     gap: 6px;
   }
+
+  .es-search {
+    height: 41px;
+  }
+
+  .es-search input {
+    font-size: 12px;
+  }
 }
+
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes esMenuSlide {
   from {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translateY(-10px);
   }
 
   to {
@@ -341,6 +491,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .es-navbar *,
   .es-navbar *::before,
   .es-navbar *::after {
