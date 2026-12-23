@@ -117,15 +117,10 @@ function Home() {
           </div>
 
           <div className="premium-hero-image">
-            <div className="hero-image-glow"></div>
-            <img src={hero} alt="ElectroStore Premium Electronics" />
+  <div className="hero-image-glow"></div>
 
-            <div className="hero-floating-card">
-              <span>✦ FEATURED COLLECTION</span>
-              <strong>Next-Gen Technology</strong>
-              <small>Explore the latest gadgets</small>
-            </div>
-          </div>
+  <img src={hero} alt="ElectroStore Premium Electronics" />
+</div>
         </section>
 
         {/* Benefits */}
